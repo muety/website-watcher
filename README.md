@@ -1,15 +1,10 @@
 # 🕵️‍♀️ website-watcher
 
-![License](https://badges.fw-web.space/github/license/muety/website-watcher)
-![Coding Activity](https://badges.fw-web.space/endpoint?url=https://wakapi.dev/api/compat/shields/v1/n1try/interval:any/project:website-watcher&color=blue)
-![GitHub code size in bytes](https://badges.fw-web.space/github/languages/code-size/muety/website-watcher)
-![GitHub issues](https://badges.fw-web.space/github/issues/muety/website-watcher)
-![GitHub last commit](https://badges.fw-web.space/github/last-commit/muety/website-watcher)
-[![Say thanks](https://badges.fw-web.space/badge/SayThanks.io-%E2%98%BC-1EAEDB.svg)](https://saythanks.io/to/n1try)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=muety_website-watcher&metric=security_rating)](https://sonarcloud.io/dashboard?id=muety_website-watcher)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=muety_website-watcher&metric=sqale_rating)](https://sonarcloud.io/dashboard?id=muety_website-watcher)
-[![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=muety_website-watcher&metric=sqale_index)](https://sonarcloud.io/dashboard?id=muety_website-watcher)
-[![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=muety_website-watcher&metric=ncloc)](https://sonarcloud.io/dashboard?id=muety_website-watcher)
+![License](https://shields.io/github/license/muety/website-watcher)
+![Coding Activity](https://shields.io/endpoint?url=https://wakapi.dev/api/compat/shields/v1/n1try/interval:any/project:website-watcher&color=blue)
+![GitHub code size in bytes](https://shields.io/github/languages/code-size/muety/website-watcher)
+![GitHub issues](https://shields.io/github/issues/muety/website-watcher)
+![GitHub last commit](https://shields.io/github/last-commit/muety/website-watcher)
 
 ## 🗒 Summary
 This script watches a website or JSON endpoint, saves its contents to a specified text file, compares this file's contents to the live contents at the next visit and sends an e-mail if there are differences.
