@@ -3,7 +3,7 @@
         "url": "http://www.kit.edu/kit/english/22403.php",
         "tolerance": 10,
         "xpath": "//body",
-        "ignore": "//script;//style;"
+        "ignore": ["//script", "//style"]
     },
     {
         "url": "https://muetsch.io/about/",

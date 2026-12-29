@@ -133,7 +133,7 @@ if __name__ == '__main__':
     parser.add_argument('-t', '--tolerance', default=0, type=int, help='Number of characters which have to differ between cached- and new content to trigger a notification.')
     parser.add_argument('-x', '--xpath', default='//body', type=str, help="XPath expression designating the elements to watch.")
     parser.add_argument('--jsonpath', type=str, help='JSONPath expression to watch (e.g., "$.data.items[*]"). Mutually exclusive with --xpath.')
-    parser.add_argument('-i', '--ignore', default='', type=str, nargs='+', help="One or multiple XPath expressions designating the elements to ignore.")
+    parser.add_argument('-i', '--ignore', action='extend', default=[], nargs='+', help="One or more XPath expressions to ignore. May be repeated.")
     parser.add_argument('-ua', '--user-agent', default='muety/website-watcher', type=str, help='User agent header to include in requests (available shortcuts: "firefox").')
     parser.add_argument('--adapter', default='email', type=str, help='Send method to use. See "adapters" for all available.')
     parser.add_argument('--json', action='store_true', help='Treat endpoint as JSON (mutually exclusive with --xpath).')

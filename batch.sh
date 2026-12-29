@@ -20,16 +20,15 @@
 # ./batch.sh example/many.json --adapter stdout
 # ---------------------------------------------------
 
-jobs="$(cat $1 | jq -c '.[]')"
-total=$(jq length $1)
+jobs="$(jq -c '.[]' "$1")"
+total=$(jq length "$1")
 cur=1
 
 # https://unix.stackexchange.com/a/9789
 while IFS= read -r job; do
-    url=$(echo $job | jq -r '.url')
-    tolerance=$(echo $job | jq -r '.tolerance')
-    xpath=$(echo $job | jq -r '.xpath')
-    ignore=$(echo $job | jq -r '.ignore' | tr \; " ")
+    url=$(jq -r '.url' <<< "$job")
+    tolerance=$(jq -r '.tolerance' <<< "$job")
+    xpath=$(jq -r '.xpath' <<< "$job")
 
     if [ "$url" == "null" ]; then
         echo "Error: URL parameter missing for job $cur of $total"
@@ -46,15 +45,23 @@ while IFS= read -r job; do
         exit 1
     fi
 
-    if [ "$ignore" == "null" ]; then
-        echo "Error: XPATH ignore list missing for job $cur of $total (separate XPATH expressions by a space)"
+    # Keep supporting legacy strings, but preserve each XPath in a JSON array verbatim.
+    if ! ignore=$(jq -ce '.ignore |
+        if type == "string" then [splits("[;[:space:]]+") | select(length > 0)] else . end |
+        select(type == "array") |
+        select(all(.[]; type == "string" and test("[^[:space:]]") and index("\u0000") == null))' <<< "$job"); then
+        echo "Error: Expected an ignore string or an array of XPath expressions for job $cur of $total"
         exit 1
     fi
+    ignore_args=()
+    while IFS= read -r -d '' expression; do
+        ignore_args+=(-i "$expression")
+    done < <(jq -j '.[] | ., "\u0000"' <<< "$ignore")
 
     echo "[$cur/$total] Watching $url."
 
     start=`date +%s.%N`
-    ./watcher.py -u "$url" -t "$tolerance" -x "$xpath" -i $ignore ${@:2}
+    ./watcher.py -u "$url" -t "$tolerance" -x "$xpath" "${ignore_args[@]}" "${@:2}"
     end=`date +%s.%N`
 
     echo "[$cur/$total] Took $(echo $end-$start | bc) seconds."
