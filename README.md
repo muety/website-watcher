@@ -39,7 +39,8 @@ In order to save memory and CPU time in idle (although only very few) the script
 * `-t TOLERANCE`: Tolerance in characters, i.e. changes with a difference of less than or equal to `TOLERANCE` characters will be ignored and not trigger a notification
 * `-x XPATH`: An [XPath](https://developer.mozilla.org/en-US/docs/Web/XPath) query to restrict watching to certain parts of a website. Only child elements of the element matching the query will be considered while watching. Mutually exclusive with `--jsonpath`.
 * `--jsonpath JSONPATH`: A [JSONPath](https://goessner.net/articles/JsonPath/) query to restrict watching to certain parts of a JSON document (e.g., `$.data.items[*]`). Defaults to `$` to watch the entire document. Mutually exclusive with `-x`.
-* `-i XPATH_IGNORE`: A list of [XPath](https://developer.mozilla.org/en-US/docs/Web/XPath) queries to exclude certain parts of a website. Multiple queries possible by separating with a space like `-i "//script" "//style"`. 
+* `-i`, `--ignore`: Exclude matching elements and their contents before comparing pages. You can group XPath expressions or repeat the option, e.g. `-i "//script" "//style" --ignore "//div[@class='live clock']"`.
+  * In [batch jobs](example/many.json), use an array such as `"ignore": ["//script", "//div[@class='live clock']"]` to preserve spaces within each expression. Use `[]` for no exclusions. Existing strings separated by semicolons or whitespace still work. Extra `--ignore` options passed to `batch.sh` apply to every job.
 * `-ua USER_AGENT`: A custom user agent header to set in requests, e.g. for pretending to be a browser. Shortcut `firefox` is available to fake a Firefox 84 on Windows 10
 * `-json`: A boolean flag indicating whether the expected response contains JSON content.
 * `--adapter ADAPTER`: Which sending adapter to use (see below)
